@@ -1,0 +1,13 @@
+FINANCEKR PRO MAX — Pacote PWA
+
+Arquivos:
+index.html
+manifest.json
+sw.js
+icon.svg
+README.md
+
+AVISO
+Protótipo local sem autenticacao ou criptografia.
+Nao use dados reais.
+Os dados ficam no navegador local.
