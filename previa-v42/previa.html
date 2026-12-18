@@ -16,7 +16,7 @@ const d2 = new Date(now); d2.setDate(d2.getDate() + 2); const d3 = new Date(now)
 localStorage.setItem('financekr-max-master-v1', JSON.stringify({ diarista: [
   { id: 'dj1', client: 'Dona Maria', service: 'Faxina completa', date: iso(d2), time: '08:00', place: 'Sapopemba, São Paulo', agreedCents: 22000, status: 'agendado', receivedCents: 0, costsCents: 0, createdAt: now.toISOString() },
   { id: 'dj2', client: 'Seu Jorge', service: 'Faxina pesada', date: iso(d3), agreedCents: 30000, status: 'recebido', receivedCents: 30000, receivedDate: hoje, payMethod: 'Pix', costsCents: 2000, txId: 'tx-dj2', createdAt: now.toISOString(), completedAt: now.toISOString() } ] }));
-localStorage.setItem('financekr-max-settings-v1', JSON.stringify({ themeId: 'super-mario', sound: false }));
+localStorage.setItem('financekr-max-settings-v1', JSON.stringify({ themeId: 'padrao-limpo', accentColor: 'rosa', sound: false }));
 localStorage.setItem('financekr-max-remember-v1', JSON.stringify({ email: 'previa@financekr.app', until: Date.now() + 30 * 86400000 }));
 location.href = './index.html';
 </script>
