@@ -1,0 +1,22 @@
+<!doctype html><meta charset="utf-8"><title>Prévia FINANCEKR PRO</title>
+<script>
+const now = new Date(); const iso = (d) => d.toISOString().slice(0, 10);
+const mk = (off, base) => { const d = new Date(now); d.setMonth(d.getMonth() - off); return { ...base, date: iso(d), createdAt: d.toISOString() } };
+const txs = []; const cats = [['Mercado', 80000], ['Transporte', 30000], ['Lazer', 15000], ['Assinaturas', 4490], ['Farmácia', 12000], ['Alimentação', 45000]];
+for (let m = 5; m >= 1; m--) { txs.push(mk(m, { id: 'sal' + m, type: 'receita', description: 'Salário Ultragaz', category: 'Salário', amountCents: 320000, paid: true })); cats.forEach(([c, v], i) => txs.push(mk(m, { id: 'g' + m + i, type: 'despesa', description: c, category: c, amountCents: Math.round(v * (0.8 + m * 0.07)), paid: true }))); }
+const hoje = iso(now);
+txs.push(
+  { id: 'tx-cesar', type: 'despesa', description: 'César 2/5', category: 'Outros', amountCents: 20000, date: hoje, dueDate: hoje, paid: false, createdAt: now.toISOString(), place: { label: 'Rua Vergueiro, 1000 · Vila Mariana · São Paulo · SP', source: 'manual', capturedAt: now.toISOString() } },
+  { id: 'tx-netflix', type: 'despesa', description: 'Netflix', category: 'Assinaturas', amountCents: 4490, date: hoje, paid: true, createdAt: now.toISOString(), place: { label: 'Sapopemba · São Paulo · SP', source: 'gps', capturedAt: now.toISOString() } },
+  { id: 'tx-dj2', type: 'receita', description: '🧹 Diarista KR — Faxina pesada (Seu Jorge)', category: 'Trabalho Autônomo', amountCents: 30000, date: hoje, paid: true, createdAt: now.toISOString() },
+  { id: 'sal0', type: 'receita', description: 'Salário Ultragaz', category: 'Salário', amountCents: 320000, date: hoje, paid: true, createdAt: now.toISOString() },
+  ...cats.map(([c, v], i) => ({ id: 'h' + i, type: 'despesa', description: c, category: c, amountCents: v, date: hoje, paid: true, createdAt: now.toISOString() })));
+localStorage.setItem('financekr-max-data-v1', JSON.stringify({ accounts: [{ id: 'acc1', name: 'Nubank', kind: 'Nubank', balanceCents: 250000, color: '#7c5cff' }], txs, pots: [{ id: 'pot1', name: 'Reserva R$ 10 mil', emoji: '🐷', savedCents: 350000, goalCents: 1000000 }], seededComprovantes20261213: true, seededDiaria20261213: true, seededCofrinho2027: true, pagosSupersomObra20261213: true }));
+const d2 = new Date(now); d2.setDate(d2.getDate() + 2); const d3 = new Date(now); d3.setDate(d3.getDate() - 3);
+localStorage.setItem('financekr-max-master-v1', JSON.stringify({ diarista: [
+  { id: 'dj1', client: 'Dona Maria', service: 'Faxina completa', date: iso(d2), time: '08:00', place: 'Sapopemba, São Paulo', agreedCents: 22000, status: 'agendado', receivedCents: 0, costsCents: 0, createdAt: now.toISOString() },
+  { id: 'dj2', client: 'Seu Jorge', service: 'Faxina pesada', date: iso(d3), agreedCents: 30000, status: 'recebido', receivedCents: 30000, receivedDate: hoje, payMethod: 'Pix', costsCents: 2000, txId: 'tx-dj2', createdAt: now.toISOString(), completedAt: now.toISOString() } ] }));
+localStorage.setItem('financekr-max-settings-v1', JSON.stringify({ themeId: 'super-mario', sound: false }));
+localStorage.setItem('financekr-max-remember-v1', JSON.stringify({ email: 'previa@financekr.app', until: Date.now() + 30 * 86400000 }));
+location.href = './index.html';
+</script>
