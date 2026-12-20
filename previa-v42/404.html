@@ -16,10 +16,47 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="FinanceKR" />
     <title>FINANCEKR PRO 👻</title>
-    <script type="module" crossorigin src="/assets/index-BYtIKRyW.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-DNbUGhmr.css">
+    <style>
+      /* ⏳ Tela de carregamento (v56): pinta ANTES do CSS/JS do app baixar,
+         pra nunca aparecer tela branca/morta. O React substitui o conteúdo
+         de #root ao montar; se o app não montar em 15s (rede fraca ou
+         arquivo que falhou), o script no fim do body troca a mensagem por
+         um aviso com botão de tentar de novo. */
+      html{background:#04061a}
+      #kr-loader{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(640px 340px at 88% -6%, rgba(232,121,249,.20), transparent 62%),radial-gradient(700px 380px at -12% 2%, rgba(34,211,238,.20), transparent 60%),linear-gradient(180deg,#04061a,#070c26);color:#f4f6ff;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;text-align:center;padding:24px;box-sizing:border-box}
+      #kr-loader .kr-ghost{font-size:64px;animation:krFloat 1.6s ease-in-out infinite}
+      #kr-loader .kr-name{font-size:24px;font-weight:900;letter-spacing:.02em}
+      #kr-loader .kr-name b{background:linear-gradient(160deg,#f9ec9f,#e9c860 55%,#c99612);-webkit-background-clip:text;background-clip:text;color:transparent}
+      #kr-loader .kr-msg{font-size:15px;color:#9aa7d4;max-width:300px;line-height:1.45}
+      #kr-loader .kr-bar{width:180px;height:5px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+      #kr-loader .kr-bar i{display:block;height:100%;width:45%;border-radius:99px;background:linear-gradient(90deg,#22d3ee,#818cf8,#e879f9);animation:krSlide 1.1s ease-in-out infinite}
+      #kr-loader button{margin-top:6px;font-size:16px;font-weight:800;color:#fff;background:linear-gradient(135deg,#0891b2,#22d3ee);border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:12px 26px;cursor:pointer}
+      @keyframes krFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+      @keyframes krSlide{0%{transform:translateX(-110%)}100%{transform:translateX(420%)}}
+    </style>
+    <script type="module" crossorigin src="./assets/index-C9AzW-sx.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-hjevsGiI.css">
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div id="kr-loader" role="status" aria-live="polite">
+        <div class="kr-ghost" aria-hidden="true">👻</div>
+        <div class="kr-name">FINANCE<b>KR</b> PRO</div>
+        <div class="kr-bar" aria-hidden="true"><i></i></div>
+        <div class="kr-msg" id="kr-loader-msg">Carregando seu app… 📲</div>
+      </div>
+    </div>
+    <script>
+      // Rede de segurança do carregamento: se em 15s o app não montou
+      // (o React apaga o #kr-loader ao montar), mostra o aviso com botão.
+      setTimeout(function () {
+        var loader = document.getElementById('kr-loader')
+        if (!loader) return
+        loader.innerHTML = '<div class="kr-ghost" aria-hidden="true">👻</div>'
+          + '<div class="kr-name">FINANCE<b>KR</b> PRO</div>'
+          + '<div class="kr-msg">Está demorando mais que o normal 😕<br>Confira sua internet e tente de novo.</div>'
+          + '<button type="button" onclick="location.reload()">🔄 Tentar de novo</button>'
+      }, 15000)
+    </script>
   </body>
 </html>
