@@ -13,7 +13,12 @@ txs.push(
   ...cats.map(([c, v], i) => ({ id: 'h' + i, type: 'despesa', description: c, category: c, amountCents: v, date: hoje, paid: true, createdAt: now.toISOString() })));
 localStorage.setItem('financekr-max-data-v1', JSON.stringify({ accounts: [{ id: 'acc1', name: 'Nubank', kind: 'Nubank', balanceCents: 250000, color: '#7c5cff' }], txs, pots: [{ id: 'pot1', name: 'Reserva R$ 10 mil', emoji: '🐷', savedCents: 350000, goalCents: 1000000 }], seededComprovantes20261213: true, seededDiaria20261213: true, seededCofrinho2027: true, pagosSupersomObra20261213: true }));
 const d2 = new Date(now); d2.setDate(d2.getDate() + 2); const d3 = new Date(now); d3.setDate(d3.getDate() - 3);
-localStorage.setItem('financekr-max-master-v1', JSON.stringify({ "financing": { "valorImovelCents": 35000000, "aquisicaoContratoCents": 35000000 }, diarista: [
+localStorage.setItem('financekr-max-master-v1', JSON.stringify({ "financing": { "valorImovelCents": 35000000, "aquisicaoContratoCents": 35000000 },
+  consorcio: { administradora: 'Ademicon', grupo: '', cota: '', bem: 'Imóvel', cartaCents: 8000000, prazoMeses: 180, parcelasPagas: 1, parcelaAtualCents: 26984, taxaAdmPct: 0, fundoReservaPct: 0, seguroCents: 0, lanceProprioCents: 150000, lanceEmbutidoPct: 0, assembleiaDia: 'dia 20 de cada mês', assembleiaObs: '', contemplado: false, contemplacaoData: '', contemplacaoObs: '', reajusteObs: '', fonte: 'Demonstração da prévia (valores do contrato confirmado por ele)', obs: '' },
+  deliveryRuns: [
+    { id: 'demo-run-1', platform: 'iFood', date: '2026-12-19', kmPickup: 4, kmDelivery: 9, grossCents: 8500, tipCents: 1000, bonusCents: 0, repasseCents: 9000, minutes: 180, notes: 'demo' },
+    { id: 'demo-run-2', platform: '99', date: '2026-12-13', kmPickup: 6, kmDelivery: 14, grossCents: 13500, tipCents: 1500, bonusCents: 0, repasseCents: 14200, minutes: 240, notes: 'demo domingo' } ],
+  aptoTimeline: [{ id: 'demo-marco-1', titulo: 'Obra passou de 20% 🎉', data: '2026-12-14' }], diarista: [
   { id: 'dj1', client: 'Dona Maria', service: 'Faxina completa', date: iso(d2), time: '08:00', place: 'Sapopemba, São Paulo', agreedCents: 22000, status: 'agendado', receivedCents: 0, costsCents: 0, createdAt: now.toISOString() },
   { id: 'dj2', client: 'Seu Jorge', service: 'Faxina pesada', date: iso(d3), agreedCents: 30000, status: 'recebido', receivedCents: 30000, receivedDate: hoje, payMethod: 'Pix', costsCents: 2000, txId: 'tx-dj2', createdAt: now.toISOString(), completedAt: now.toISOString() } ] }));
 // 🎯 v58: histórico de aportes da meta demo (gráfico 6 meses da Metas turbinada)
@@ -22,6 +27,10 @@ localStorage.setItem('financekr-pot-history-v1', JSON.stringify([
   ['2026-09', 60000, '2026-09-15T10:00:00'], ['2026-10', 55000, '2026-10-15T10:00:00'],
   ['2026-11', 70000, '2026-11-15T10:00:00'], ['2026-12', 75000, '2026-12-15T10:00:00'],
 ].map(([month, cents, at]) => ({ potId: 'pot1', month, cents, at }))));
+// 🏖️ v60: Modo Férias demo ligado (19/12 → 28/12, orçamento R$ 1.500)
+if (!localStorage.getItem('financekr-max-extras-v1')) {
+  localStorage.setItem('financekr-max-extras-v1', JSON.stringify({ ferias: { inicio: '2026-12-19', fim: '2026-12-28', orcamentoCents: 150000 } }))
+}
 localStorage.setItem('financekr-max-settings-v1', JSON.stringify({ themeId: 'padrao-limpo', accentColor: 'rosa', sound: false }));
 localStorage.setItem('financekr-max-remember-v1', JSON.stringify({ email: 'previa@financekr.app', until: Date.now() + 30 * 86400000 }));
 location.href = './index.html';
