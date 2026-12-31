@@ -5,7 +5,7 @@
 // Agora: navegação/HTML é NETWORK-FIRST (versão nova na hora, cache só
 // como reserva offline); arquivos com hash no nome (assets/*) seguem
 // cache-first, porque o nome muda a cada publicação.
-const CACHE = 'financekr-max-v66.10-20261230-visao-mes-temas-reais-minha-capa-cabecalho-compacto-capas-premium-busca-global-atualizar-qrpix-imagens-import-posso-comprar-menu-categorias-importar-exportar-centralizado-checkup-radio'
+const CACHE = 'financekr-max-v66.11-20261230-visao-mes-temas-reais-minha-capa-cabecalho-compacto-capas-premium-busca-global-atualizar-qrpix-imagens-import-posso-comprar-menu-categorias-importar-exportar-centralizado-checkup-radio-menu-compacto-barras-padronizadas'
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE)
